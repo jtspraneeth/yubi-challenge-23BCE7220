@@ -1,0 +1,30 @@
+[project]
+name = "yubi-pms"
+version = "1.0.0"
+description = "Autonomous Multi-Agent Portfolio Management System for 50 Client Accounts with Zero-Breach Compliance Invariants"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.1.3",
+    "pydantic==2.10.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==8.3.4",
+]
+
+[project.scripts]
+yubi-pms = "yubi_pms.cli:main"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yubi_pms"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
